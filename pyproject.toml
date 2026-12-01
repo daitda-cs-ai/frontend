@@ -1,20 +1,18 @@
 [project]
 name = "daitda"
 version = "0.1.0"
-description = "Add your description here"
+description = "DAITDA CS 챗봇 프론트엔드 (Streamlit)"
 readme = "README.md"
 authors = [
     { name = "zeon0xx0", email = "jihyon5615@naver.com" }
 ]
 requires-python = ">=3.12"
+# 코드에서 직접 import 하는 패키지는 모두 여기에 적습니다 (다른 패키지에 딸려 오는 것에 기대지 않음).
+# 정확한 버전은 uv.lock에 고정되고, Streamlit Community Cloud도 uv.lock을 읽어 같은 버전을 설치합니다.
 dependencies = [
-    "pypdfium2>=5.13.0",
-    "streamlit[pdf]>=1.64.0",
+    "streamlit[pdf]>=1.64.0",   # 화면 (st.pdf 포함)
+    "requests>=2.32",           # 백엔드 API 호출 (utils/api.py)
+    "pandas>=2.2",              # 대시보드 표·차트 데이터
+    "altair>=5",                # 대시보드 차트
+    "pypdfium2>=5.13.0",        # 정책 PDF 미리보기 (views/admin_policies.py)
 ]
-
-[project.scripts]
-daitda = "daitda:main"
-
-[build-system]
-requires = ["uv_build>=0.12.15,<0.13.0"]
-build-backend = "uv_build"
